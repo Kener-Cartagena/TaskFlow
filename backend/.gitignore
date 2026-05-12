@@ -1,0 +1,11 @@
+.env
+backup.sql
+DB_Setup.sql
+ca.pem
+cert.pem
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
