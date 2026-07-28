@@ -75,6 +75,9 @@ DATABASES = {
         'PASSWORD': os.getenv('DB_PASSWORD'),      
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
+        'OPTIONS': {
+            'ssl': {'ssl_mode': 'REQUIRED'} # Requerido para MySQL en Aiven
+        }
     }
 }
 
@@ -96,6 +99,18 @@ SIMPLE_JWT = {
 }
 
 CORS_ALLOW_ALL_ORIGINS = True
+
+CORS_ALLOW_HEADERS = [
+    'accept',
+    'accept-encoding',
+    'authorization',
+    'content-type',
+    'dnt',
+    'origin',
+    'user-agent',
+    'x-csrftoken',
+    'x-requested-with',
+]
 
 LANGUAGE_CODE = 'es-es'
 TIME_ZONE = 'America/Tegucigalpa'
