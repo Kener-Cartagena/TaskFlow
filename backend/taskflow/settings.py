@@ -67,6 +67,7 @@ DATABASES = {
     )
 }'''
 
+# settings.py
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
@@ -76,7 +77,8 @@ DATABASES = {
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
         'OPTIONS': {
-            'ssl': {'ssl_mode': 'REQUIRED'} # Requerido para MySQL en Aiven
+            'ssl': {'ssl_mode': 'REQUIRED'}, # Requerido por Aiven
+            'connect_timeout': 10,           # Evita que se quede colgado indefinidamente
         }
     }
 }
@@ -99,6 +101,7 @@ SIMPLE_JWT = {
 }
 
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
 
 CORS_ALLOW_HEADERS = [
     'accept',
