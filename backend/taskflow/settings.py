@@ -78,8 +78,8 @@ DATABASES = {
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
         'OPTIONS': {
-            'ssl': {'ssl_mode': 'REQUIRED'}, # Exigido por Aiven
-            'connect_timeout': 10,           # Evita que Render se congelé si falla la BD
+            'ssl': {'ssl_mode': 'REQUIRED'}, # Requerido por Aiven
+            'connect_timeout': 10,           # Evita que se quede colgado indefinidamente
         }
     }
 }
